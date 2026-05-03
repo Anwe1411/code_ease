@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeEase - Advanced CP Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Auth View -->
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem;">
+                <span class="logo-icon">&lt;/&gt;</span>
+                <h1 style="font-size: 1.75rem;">CodeEase</h1>
+            </div>
+            <div class="auth-tabs">
+                <div id="tab-login" class="auth-tab active">Login</div>
+                <div id="tab-register" class="auth-tab">Register</div>
+            </div>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="auth-username" class="form-input" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" class="form-input" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%;">Get Started</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App View -->
+    <div id="app-view" style="display: none;">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">&lt;/&gt;</span>
+                <h1>CodeEase</h1>
+            </div>
+            <div class="user-profile">
+                <span id="display-username" style="margin-right: 1rem; font-weight: 600;"></span>
+                <button id="logout-btn" class="btn secondary-btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <nav class="sidebar">
+                <div class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </div>
+                <div class="nav-item" data-view="solve">
+                    <span class="nav-icon">💻</span> Solve Problem
+                </div>
+                <div class="nav-item" data-view="practice">
+                    <span class="nav-icon">🎯</span> Practice
+                </div>
+                <div class="nav-item" data-view="roadmap">
+                    <span class="nav-icon">🗺️</span> Roadmap
+                </div>
+                <div class="nav-item" data-view="insights">
+                    <span class="nav-icon">🧠</span> AI Insights
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view active">
+                    <h2 style="margin-bottom: 2rem;">Welcome Back!</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Problems Solved</h3>
+                            <p id="stat-solved" class="stat-value">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Tried</h3>
+                            <p id="stat-attempted" class="stat-value">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Efficiency Score</h3>
+                            <p id="stat-efficiency" class="stat-value">--%</p>
+                        </div>
+
+                    </div>
+
+                    <div style="background: var(--bg-card); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border);">
+                        <h3 style="margin-bottom: 1rem;">Recent Activity</h3>
+                        <div id="recent-list" style="color: var(--text-muted);">
+                            No recent problems. Start solving now!
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Solve View -->
+                <section id="view-solve" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2>Solve & Analyze</h2>
+                        <button id="new-problem-btn" class="btn primary-btn">+ New Problem</button>
+                    </div>
+
+                    <div class="editor-layout">
+                        <div class="code-editor">
+                            <textarea id="editor" class="editor-textarea" placeholder="// Write your solution here..."></textarea>
+                        </div>
+                        <div class="ai-panel">
+                            <div class="ai-header">
+                                <span style="font-size: 1.2rem;">✨</span> AI Assistant
+                            </div>
+                            <div id="ai-output" class="ai-messages">
+                                <div class="ai-msg">Select a problem or start coding to get AI assistance.</div>
+                            </div>
+                            <div class="ai-controls">
+                                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; width: 100%;">
+                                    <button id="btn-run" class="btn secondary-btn" style="flex: 1;">▶ Run</button>
+                                    <button id="btn-submit" class="btn primary-btn" style="flex: 1;">🚀 Submit</button>
+                                </div>
+                                <button id="btn-analyze" class="btn primary-btn">Analyze Mistake</button>
+                                <button id="btn-solution" class="btn secondary-btn">Get Solution</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Insights View -->
+                <section id="view-insights" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2>AI-Powered Mistake Analysis</h2>
+                        <button id="refresh-insights" class="btn secondary-btn">Refresh Analysis</button>
+                    </div>
+                    <div id="insights-container">
+                        <!-- Content populated by JS -->
+                        Loading insights...
+                    </div>
+                </section>
+
+                <!-- Practice View -->
+                <section id="view-practice" class="view">
+                    <h2 style="margin-bottom: 2rem;">Practice Problems</h2>
+                    <div class="topic-filters" id="topic-filters">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div id="practice-list" class="practice-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Roadmap View -->
+                <section id="view-roadmap" class="view">
+                    <h2 style="margin-bottom: 2rem;">Your Learning Roadmap</h2>
+                    <div id="roadmap-container" class="roadmap-timeline">
+                        <!-- Populated by JS -->
+                        Analyzing your weak areas to generate a roadmap...
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="problem-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="auth-card" style="max-width: 500px;">
+            <h2 style="margin-bottom: 1.5rem;">New Problem</h2>
+            <form id="new-problem-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="p-title" class="form-input" required>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select id="p-diff" class="form-input">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Topic</label>
+                        <input type="text" id="p-topic" class="form-input" placeholder="e.g. DP, Graphs">
+                    </div>
+                </div>
+                <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="button" id="close-modal" class="btn secondary-btn" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn primary-btn" style="flex: 1;">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
